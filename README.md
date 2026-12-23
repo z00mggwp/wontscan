@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # wontscan
 
 One of these two codes is broken. Which one?
