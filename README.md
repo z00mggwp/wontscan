@@ -1,6 +1,16 @@
 # wontscan
 
-Will your QR code scan? Find out before 5,000 flyers are printed.
+One of these two codes is broken. Which one?
+
+![Two QR codes with a red logo that look the same](docs/which.png)
+
+<details><summary>Answer</summary>
+
+The right one. Its logo is 36 % of the width, on the left it is 34 %. That little bit more covers so many modules that no reader can repair the code.
+
+</details>
+
+You cannot see it, so check it before 5,000 flyers are printed.
 
 **[Open wontscan](https://z00mggwp.github.io/wontscan/)**, drop your picture on it. Nothing is uploaded.
 

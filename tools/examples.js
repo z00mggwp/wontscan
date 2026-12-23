@@ -18,3 +18,8 @@ save('plain', draw(modulesOf(url), { scale: 16 }));
 const tight = draw(modulesOf('https://qrco.de/spring-offer'), { scale: 16 });
 for (let y = 0; y < tight.height; y++) for (let x = 0; x < tight.width; x++) if (y > tight.height - 56 || x > tight.width - 56) tight.data.set([120, 20, 40, 255], (y * tight.width + x) * 4);
 save('tight', tight);
+// Two codes that look the same: the logo is 34 % and 36 % of the width. Only the left one can be read
+const pair = [0.34, 0.36].map((logo) => draw(modulesOf(url, { errorCorrectionLevel: 'Q' }), { scale: 8, logo, dots: true, dark: [22, 40, 92] }));
+const w = pair[0].width, gap = 24, both = { width: 2 * w + gap, height: w, data: new Uint8ClampedArray((2 * w + gap) * w * 4) };
+pair.forEach((p, i) => { for (let y = 0; y < w; y++) both.data.set(p.data.subarray(y * w * 4, (y + 1) * w * 4), (y * both.width + i * (w + gap)) * 4); });
+writeFileSync(new URL('../docs/which.png', import.meta.url), png(both));
