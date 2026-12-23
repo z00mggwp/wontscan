@@ -1,0 +1,13 @@
+{
+  "name": "wontscan",
+  "version": "0.1.0",
+  "description": "Why does your QR code not scan? Checks it before you print it.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:z00mggwp/wontscan",
+  "bin": { "wontscan": "cli.js" },
+  "exports": "./src/check.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "jsqr": "1.4.0", "qrcode": "1.5.4" }
+}
